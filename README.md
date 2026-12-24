@@ -1,50 +1,49 @@
 # AETHERIUM-MOB-LEVELS
 
-Sistema independiente de **niveles**, **estadísticas** y **rangos** para mobs de Minecraft.
+Sistema independiente de **niveles**, **estadísticas**, **rangos**, **efectos visuales**, **logros** y **recompensas** para mobs de Minecraft.
 
-- **Minecraft**: 1.21.4  
-- **API**: Paper  
-- **Java**: 21  
+- **Versión**: 1.1.0
+- **Minecraft**: 1.21.4
+- **API**: Paper
+- **Java**: 21
 
-Diseñado para integrarse posteriormente con **AETHERIUM Solo Leveling**.  
-Este plugin **no** implementa drops de gemas ni recompensas de loot; solo proporciona nivel, rango y estadísticas del mob.
-
----
+Diseñado para integrarse con **AETHERIUM Solo Leveling**. Este plugin proporciona nivel, rango y estadísticas del mob; no implementa drops ni probabilidades de gemas.
 
 ## Características
 
-- Sistema de niveles **híbrido** por especie (rango configurable o nivel fijo)
-- Rangos: `NORMAL`, `ELITE`, `CHAMPION`, `BOSS`, `WORLD_BOSS`
-- Escalado configurable de vida, daño, defensa, velocidad y XP
-- Persistencia con `PersistentDataContainer` (sobrevive a chunk unload/reload y reinicios)
-- Visualización de nombre configurable
-- API pública lista para AETHERIUM Solo Leveling
-- Eventos públicos (`MobLevelAssignEvent`, `MobStatsApplyEvent`)
-- Comandos administrativos
-- Completamente configurable desde `config.yml`
-
----
+- Niveles configurables por especie y niveles fijos opcionales.
+- Rangos: NORMAL, ELITE, CHAMPION, BOSS y WORLD_BOSS.
+- Escalado de vida, daño, defensa, velocidad y XP.
+- Persistencia de nivel/rango en PersistentDataContainer.
+- Nombres y colores de nivel configurables.
+- BossBar de vida para mobs de rangos configurados.
+- Indicadores flotantes de daño y daño crítico.
+- Partículas ambientales para rangos altos.
+- Logros por daño total, golpe individual, daño por rango y eliminaciones.
+- Recompensas automáticas de experiencia, niveles de experiencia, mensajes y comandos.
+- Datos de logros guardados por jugador.
+- API pública y eventos para integraciones externas.
 
 ## Instalación
 
-1. Compila el proyecto o descarga el JAR de Actions.
-2. Coloca `AETHERIUM-MOB-LEVELS-1.0.0.jar` en la carpeta `plugins/` de tu servidor Paper 1.21.4.
+1. Descarga el artefacto **AETHERIUM-MOB-LEVELS-1.1.0** desde GitHub Actions.
+2. Coloca el archivo AETHERIUM-MOB-LEVELS-1.1.0.jar en la carpeta plugins/ de Paper 1.21.4.
 3. Reinicia el servidor.
-4. Edita `plugins/AETHERIUM-MOB-LEVELS/config.yml` según tus necesidades.
-5. Usa `/aml reload` para aplicar cambios.
-
----
+4. Ajusta plugins/AETHERIUM-MOB-LEVELS/config.yml.
+5. Usa /aml reload para recargar la configuración.
 
 ## Comandos
 
 | Comando | Descripción | Permiso |
-|---------|-------------|---------|
-| `/aml reload` | Recarga la configuración | `aetherium.moblevels.admin` |
-| `/aml check` / `/aml info` | Muestra nivel y rango del mob en la mira | `aetherium.moblevels.check` |
-| `/aml setlevel <n>` | Establece el nivel del mob en la mira | `aetherium.moblevels.admin` |
-| `/aml setrank <rank>` | Establece el rango del mob en la mira | `aetherium.moblevels.admin` |
+|---|---|---|
+| /aml reload | Recarga la configuración | aetherium.moblevels.admin |
+| /aml check / /aml info | Muestra nivel y rango del mob en la mira | aetherium.moblevels.check |
+| /aml setlevel <n> | Establece el nivel del mob en la mira | aetherium.moblevels.admin |
+| /aml setrank <rank> | Establece el rango del mob en la mira | aetherium.moblevels.admin |
 
----
+## Configuración
+
+Los efectos visuales y los logros se configuran desde config.yml. Las recompensas de cada logro admiten comandos de consola, comandos del jugador, mensajes, experiencia y niveles de experiencia. Revisa el archivo de configuración generado por el plugin antes de activar recompensas que ejecuten comandos.
 
 ## API para otros plugins
 
@@ -63,67 +62,25 @@ if (api != null && api.hasLevel(entity)) {
 }
 ```
 
-### Eventos
-
-- `MobLevelAssignEvent` — se dispara antes de asignar nivel/rango (cancellable, permite modificar valores).
-- `MobStatsApplyEvent` — informativo, después de aplicar estadísticas.
-
----
+Eventos:
+- MobLevelAssignEvent: antes de asignar nivel/rango; permite cancelar o modificar valores.
+- MobStatsApplyEvent: después de aplicar estadísticas.
 
 ## Compilación
 
 ```bash
-./gradlew build
+./gradlew clean test build
 ```
 
-El JAR se genera en `build/libs/AETHERIUM-MOB-LEVELS-1.0.0.jar`.
+El JAR se genera en build/libs/AETHERIUM-MOB-LEVELS-1.1.0.jar.
 
-Requisitos:
-- JDK 21
-- Conexión a internet (para descargar Paper API)
-
----
-
-## Estructura del proyecto
-
-```
-src/main/java/com/aetherium/moblevels/
-├── AetheriumMobLevels.java          # Main
-├── api/
-│   ├── MobLevelAPI.java             # API pública
-│   └── events/
-│       ├── MobLevelAssignEvent.java
-│       └── MobStatsApplyEvent.java
-├── commands/
-│   └── AMLCommand.java
-├── config/
-│   ├── PluginConfig.java
-│   ├── RankConfig.java
-│   └── SpeciesConfig.java
-├── data/
-│   ├── MobProfile.java
-│   └── MobRank.java
-├── listeners/
-│   └── EntityListener.java
-├── managers/
-│   ├── LevelManager.java
-│   └── StatManager.java
-└── util/
-    └── Keys.java
-```
-
----
+Requisitos: JDK 21 y conexión a internet para descargar Paper API.
 
 ## Integración con AETHERIUM Solo Leveling
 
-Este plugin expone únicamente información del mob (nivel, rango, multiplicadores de XP y stats).  
-**No implementa drops ni probabilidades de gemas.**  
+Este plugin no implementa drops ni recompensas de gemas. AETHERIUM Solo Leveling debe consultar la API o escuchar los eventos para decidir recompensas.
 
-El plugin Solo Leveling debe escuchar los eventos o consultar la API para decidir recompensas.
-
-Repositorio relacionado: [AETHERIUM-solo-leveling](https://github.com/darcus0esp435-sketch/AETHERIUM-solo-leveling)
-
----
+Repositorio relacionado: https://github.com/darcus0esp435-sketch/AETHERIUM-solo-leveling
 
 ## Licencia
 
