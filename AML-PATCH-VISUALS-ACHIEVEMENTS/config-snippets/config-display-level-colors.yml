@@ -1,0 +1,15 @@
+# Placeholders: {rank} {rank_display} {name} {level} {level_color} {health} {max_health}
+display:
+  format: "{rank_display} {name} {level_color}[Nivel {level}]"
+  boss-format: "{rank_display} &l{name} {level_color}&l[Nivel {level}]"
+  show-health-in-name: false
+  # Color of the level number by thresholds
+  level-colors:
+    low: "&a"           # 1 to threshold-mid-1
+    mid: "&e"           # mid to high-1
+    high: "&6"          # high to extreme-1
+    extreme: "&c&l"     # extreme and above
+    threshold-mid: 25
+    threshold-high: 50
+    threshold-extreme: 80
+

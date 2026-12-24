@@ -1,0 +1,47 @@
+AETHERIUM-MOB-LEVELS — parche SOLO visuales + logros + recompensas
+================================================================
+
+Qué es esto
+-----------
+Solo lo agregado después del plugin base (punto 1):
+  2) Barra de vida (BossBar) + números de daño + partículas + colores de nivel
+  3) Sistema de logros por daño/kills
+  4) Recompensas automáticas al desbloquear logros
+
+NO incluye el sistema base de niveles/stats/ranks (eso ya lo subiste).
+
+Dónde copiar los .java
+----------------------
+java/achievements/*  ->  src/main/java/com/aetherium/moblevels/achievements/
+java/managers/BossBarManager.java
+java/managers/DamageIndicatorManager.java
+java/managers/VisualEffectsManager.java
+                     ->  src/main/java/com/aetherium/moblevels/managers/
+
+java/listeners/CombatListener.java
+java/listeners/PlayerListener.java
+                     ->  reemplazan los listeners del base (o fusiona a mano)
+
+Config (pegar en config.yml)
+----------------------------
+config-snippets/config-display-level-colors.yml  -> sección display (level-colors)
+config-snippets/config-visuals.yml               -> bloque visuals:
+config-snippets/config-achievements.yml          -> bloque achievements:
+
+Wiring obligatorio (AetheriumMobLevels.java)
+--------------------------------------------
+- Campos: bossBarManager, damageIndicatorManager, visualEffectsManager, achievementManager
+- onEnable: new + achievementManager.load()
+- save periódico + onDisable saveAll
+- getters públicos
+
+Ver wiring/AetheriumMobLevels-FULL-REFERENCE.java y PluginConfig-FULL-REFERENCE.java
+
+PluginConfig.java
+-----------------
+Debe cargar visuals.* y exponer getters (isBossBarEnabled, damage formats, particles, etc.)
+Usa el archivo de referencia si tu base no tiene esos campos.
+
+Después de copiar
+-----------------
+./gradlew clean build

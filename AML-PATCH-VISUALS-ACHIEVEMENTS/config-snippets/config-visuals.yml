@@ -1,0 +1,40 @@
+# Visual effects: boss bars, floating damage numbers, particles
+visuals:
+  boss-bar:
+    enabled: true
+    # Placeholders: {rank_display} {rank} {name} {level} {level_color} {health} {max_health}
+    format: "{rank_display} {name} {level_color}Lv.{level} &f{health}&7/&f{max_health}"
+    timeout-seconds: 8
+    # Which ranks show a boss bar when hit
+    ranks:
+      - ELITE
+      - CHAMPION
+      - BOSS
+      - WORLD_BOSS
+
+  damage-indicators:
+    enabled: true
+    format: "-{damage}"
+    crit-format: "&l-{damage}!"
+    color: "&f"
+    crit-color: "&c&l"
+    # Color of damage numbers by mob rank
+    color-elite: "&a"
+    color-champion: "&b"
+    color-boss: "&6"
+    color-world-boss: "&c"
+    lifetime-ticks: 25
+
+  particles:
+    enabled: true
+    ranks:
+      - ELITE
+      - CHAMPION
+      - BOSS
+      - WORLD_BOSS
+
+# Species configuration
+# Keys must match EntityType name (case insensitive recommended, but use UPPER_SNAKE)
+# min-level / max-level: inclusive range for natural spawns
+# fixed-level: if set, always use this level (overrides min/max)
+# enabled: false disables leveling for this species
