@@ -1,0 +1,23 @@
+name: AETHERIUM-MOB-LEVELS
+version: ${version}
+main: com.aetherium.moblevels.AetheriumMobLevels
+api-version: '1.21'
+authors: [darcus0esp435-sketch]
+description: Independent mob level, stats and rank system for AETHERIUM. Designed for integration with AETHERIUM Solo Leveling.
+website: https://github.com/darcus0esp435-sketch/Aetherium.mobs-levels-
+folia-supported: false
+
+commands:
+  aml:
+    description: Main command for AETHERIUM Mob Levels
+    usage: /aml <reload|info|setlevel|setrank|check>
+    permission: aetherium.moblevels.admin
+    aliases: [aetheriummoblevels, moblevels]
+
+permissions:
+  aetherium.moblevels.admin:
+    description: Full access to AETHERIUM Mob Levels admin commands
+    default: op
+  aetherium.moblevels.check:
+    description: Check level and rank of a mob
+    default: true

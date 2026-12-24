@@ -1,0 +1,551 @@
+# ============================================================
+# AETHERIUM-MOB-LEVELS - Configuration
+# Minecraft 1.21.4 | Paper API
+# ============================================================
+
+# General settings
+settings:
+  # Enable debug logging
+  debug: false
+  # Default level range when a species is not configured
+  default-min-level: 1
+  default-max-level: 30
+  # Whether to assign levels to mobs spawned by other plugins / spawn eggs / commands
+  assign-to-plugin-spawned: true
+  assign-to-spawn-eggs: true
+  assign-to-commands: true
+  # Whether to assign levels to bred animals
+  assign-to-bred: false
+  # Update custom name when level/rank is assigned
+  update-display-name: true
+  # Use holograms / name tags only when player is close (performance)
+  name-visibility-distance: 32
+
+# Rank system (all values are multipliers applied on top of level scaling)
+# Leave probabilities configurable - do not hardcode final values
+ranks:
+  NORMAL:
+    display: "&7[Normal]"
+    health-multiplier: 1.0
+    damage-multiplier: 1.0
+    defense-multiplier: 1.0
+    speed-multiplier: 1.0
+    xp-multiplier: 1.0
+    # Chance weight (relative). Higher = more common. Sum does not need to be 100.
+    weight: 85
+    glow: false
+    custom-name-color: "&f"
+  ELITE:
+    display: "&a[Elite]"
+    health-multiplier: 1.8
+    damage-multiplier: 1.4
+    defense-multiplier: 1.3
+    speed-multiplier: 1.05
+    xp-multiplier: 1.5
+    weight: 10
+    glow: false
+    custom-name-color: "&a"
+  CHAMPION:
+    display: "&b[Champion]"
+    health-multiplier: 3.0
+    damage-multiplier: 2.0
+    defense-multiplier: 1.8
+    speed-multiplier: 1.1
+    xp-multiplier: 2.5
+    weight: 3.5
+    glow: true
+    custom-name-color: "&b"
+  BOSS:
+    display: "&6[Boss]"
+    health-multiplier: 6.0
+    damage-multiplier: 3.0
+    defense-multiplier: 2.5
+    speed-multiplier: 1.15
+    xp-multiplier: 5.0
+    weight: 1.2
+    glow: true
+    custom-name-color: "&6"
+  WORLD_BOSS:
+    display: "&c&l[World Boss]"
+    health-multiplier: 15.0
+    damage-multiplier: 5.0
+    defense-multiplier: 4.0
+    speed-multiplier: 1.2
+    xp-multiplier: 12.0
+    weight: 0.3
+    glow: true
+    custom-name-color: "&c"
+
+# Level scaling formulas (applied per level above 1)
+# Formula: base * (1 + (level - 1) * per-level)
+scaling:
+  health-per-level: 0.08          # +8% max health per level
+  damage-per-level: 0.05          # +5% attack damage per level
+  defense-per-level: 0.03         # +3% armor / toughness per level
+  speed-per-level: 0.005          # +0.5% movement speed per level
+  xp-per-level: 0.10              # +10% experience per level
+
+# Display format
+# Placeholders: {rank} {rank_display} {name} {level} {level_color} {health} {max_health}
+display:
+  format: "{rank_display} {name} {level_color}[Nivel {level}]"
+  boss-format: "{rank_display} &l{name} {level_color}&l[Nivel {level}]"
+  show-health-in-name: false
+  # Color of the level number by thresholds
+  level-colors:
+    low: "&a"           # 1 to threshold-mid-1
+    mid: "&e"           # mid to high-1
+    high: "&6"          # high to extreme-1
+    extreme: "&c&l"     # extreme and above
+    threshold-mid: 25
+    threshold-high: 50
+    threshold-extreme: 80
+
+# Visual effects: boss bars, floating damage numbers, particles
+visuals:
+  boss-bar:
+    enabled: true
+    # Placeholders: {rank_display} {rank} {name} {level} {level_color} {health} {max_health}
+    format: "{rank_display} {name} {level_color}Lv.{level} &f{health}&7/&f{max_health}"
+    timeout-seconds: 8
+    # Which ranks show a boss bar when hit
+    ranks:
+      - ELITE
+      - CHAMPION
+      - BOSS
+      - WORLD_BOSS
+
+  damage-indicators:
+    enabled: true
+    format: "-{damage}"
+    crit-format: "&l-{damage}!"
+    color: "&f"
+    crit-color: "&c&l"
+    # Color of damage numbers by mob rank
+    color-elite: "&a"
+    color-champion: "&b"
+    color-boss: "&6"
+    color-world-boss: "&c"
+    lifetime-ticks: 25
+
+  particles:
+    enabled: true
+    ranks:
+      - ELITE
+      - CHAMPION
+      - BOSS
+      - WORLD_BOSS
+
+# Species configuration
+# Keys must match EntityType name (case insensitive recommended, but use UPPER_SNAKE)
+# min-level / max-level: inclusive range for natural spawns
+# fixed-level: if set, always use this level (overrides min/max)
+# enabled: false disables leveling for this species
+# rank-weights: optional override of global rank weights for this species
+mobs:
+  ZOMBIE:
+    enabled: true
+    min-level: 1
+    max-level: 50
+    # fixed-level: 25
+  SKELETON:
+    enabled: true
+    min-level: 1
+    max-level: 60
+  SPIDER:
+    enabled: true
+    min-level: 1
+    max-level: 45
+  CREEPER:
+    enabled: true
+    min-level: 5
+    max-level: 70
+  ENDERMAN:
+    enabled: true
+    min-level: 30
+    max-level: 100
+  WITHER_SKELETON:
+    enabled: true
+    min-level: 50
+    max-level: 120
+  ZOMBIFIED_PIGLIN:
+    enabled: true
+    min-level: 10
+    max-level: 80
+  PIGLIN:
+    enabled: true
+    min-level: 5
+    max-level: 55
+  PIGLIN_BRUTE:
+    enabled: true
+    min-level: 40
+    max-level: 90
+  BLAZE:
+    enabled: true
+    min-level: 20
+    max-level: 85
+  GHAST:
+    enabled: true
+    min-level: 15
+    max-level: 70
+  SLIME:
+    enabled: true
+    min-level: 1
+    max-level: 40
+  MAGMA_CUBE:
+    enabled: true
+    min-level: 5
+    max-level: 50
+  WITCH:
+    enabled: true
+    min-level: 15
+    max-level: 75
+  VINDICATOR:
+    enabled: true
+    min-level: 20
+    max-level: 80
+  EVOKER:
+    enabled: true
+    min-level: 30
+    max-level: 90
+  PILLAGER:
+    enabled: true
+    min-level: 10
+    max-level: 65
+  RAVAGER:
+    enabled: true
+    min-level: 40
+    max-level: 100
+  PHANTOM:
+    enabled: true
+    min-level: 10
+    max-level: 60
+  DROWNED:
+    enabled: true
+    min-level: 1
+    max-level: 45
+  HUSK:
+    enabled: true
+    min-level: 5
+    max-level: 55
+  STRAY:
+    enabled: true
+    min-level: 5
+    max-level: 55
+  CAVE_SPIDER:
+    enabled: true
+    min-level: 5
+    max-level: 50
+  SILVERFISH:
+    enabled: true
+    min-level: 1
+    max-level: 30
+  ENDERMITE:
+    enabled: true
+    min-level: 1
+    max-level: 25
+  GUARDIAN:
+    enabled: true
+    min-level: 15
+    max-level: 70
+  ELDER_GUARDIAN:
+    enabled: true
+    min-level: 50
+    max-level: 100
+    # Prefer higher ranks for elder guardians
+    rank-weights:
+      NORMAL: 20
+      ELITE: 30
+      CHAMPION: 30
+      BOSS: 15
+      WORLD_BOSS: 5
+  SHULKER:
+    enabled: true
+    min-level: 20
+    max-level: 80
+  VEX:
+    enabled: true
+    min-level: 10
+    max-level: 50
+  WARDEN:
+    enabled: true
+    min-level: 80
+    max-level: 150
+    rank-weights:
+      NORMAL: 0
+      ELITE: 10
+      CHAMPION: 25
+      BOSS: 40
+      WORLD_BOSS: 25
+  WITHER:
+    enabled: true
+    min-level: 100
+    max-level: 200
+    rank-weights:
+      NORMAL: 0
+      ELITE: 0
+      CHAMPION: 10
+      BOSS: 40
+      WORLD_BOSS: 50
+  ENDER_DRAGON:
+    enabled: true
+    min-level: 150
+    max-level: 300
+    rank-weights:
+      NORMAL: 0
+      ELITE: 0
+      CHAMPION: 0
+      BOSS: 20
+      WORLD_BOSS: 80
+  # Passive / animals - usually lower or disabled
+  COW:
+    enabled: false
+  SHEEP:
+    enabled: false
+  PIG:
+    enabled: false
+  CHICKEN:
+    enabled: false
+  VILLAGER:
+    enabled: false
+  IRON_GOLEM:
+    enabled: true
+    min-level: 20
+    max-level: 80
+  SNOW_GOLEM:
+    enabled: false
+  WOLF:
+    enabled: true
+    min-level: 5
+    max-level: 40
+  CAT:
+    enabled: false
+  HORSE:
+    enabled: false
+  LLAMA:
+    enabled: false
+  FOX:
+    enabled: false
+  PANDA:
+    enabled: false
+  BEE:
+    enabled: false
+  GOAT:
+    enabled: false
+  AXOLOTL:
+    enabled: false
+  ALLAY:
+    enabled: false
+  FROG:
+    enabled: false
+  TADPOLE:
+    enabled: false
+  CAMEL:
+    enabled: false
+  SNIFFER:
+    enabled: false
+  # Add more EntityTypes as needed following the same pattern
+
+
+# ============================================================
+# Achievements (logros por daño)
+# Types: TOTAL_DAMAGE, SINGLE_HIT, RANK_DAMAGE, RANK_KILLS, TOTAL_KILLS
+# For RANK_* types set "rank: ELITE" (or CHAMPION, BOSS, etc.)
+#
+# Rewards (optional under each achievement):
+#   rewards:
+#     experience: 50              # XP points
+#     experience-levels: 1        # XP levels
+#     messages:
+#       - "&aRecibiste una recompensa!"
+#     console-commands:
+#       - "give {player} diamond 1"
+#       - "eco give {player} 100"
+#     player-commands:
+#       - "spawn"
+# Placeholders: {player} {uuid} {name} {displayname}
+# ============================================================
+achievements:
+  enabled: true
+  show-title: true
+  unlock-sound: UI_TOAST_CHALLENGE_COMPLETE
+  broadcast: false
+  broadcast-message: "&e{player} &7desbloqueó el logro &6{name}&7!"
+  list:
+    first_blood:
+      name: "&aPrimera sangre"
+      description: "Inflige 100 de daño total a mobs con nivel"
+      type: TOTAL_DAMAGE
+      target: 100
+      unlock-message: "&a¡Logro desbloqueado: &e{name}&a!"
+      priority: 1
+      rewards:
+        experience: 25
+        messages:
+          - "&7Recompensa: &e+25 XP"
+    bruiser:
+      name: "&eGolpeador"
+      description: "Inflige 1.000 de daño total"
+      type: TOTAL_DAMAGE
+      target: 1000
+      unlock-message: "&a¡Logro desbloqueado: &e{name}&a!"
+      priority: 2
+      rewards:
+        experience: 100
+        messages:
+          - "&7Recompensa: &e+100 XP"
+    destroyer:
+      name: "&6Destructor"
+      description: "Inflige 10.000 de daño total"
+      type: TOTAL_DAMAGE
+      target: 10000
+      unlock-message: "&a¡Logro desbloqueado: &e{name}&a!"
+      priority: 3
+      rewards:
+        experience: 500
+        experience-levels: 1
+        messages:
+          - "&7Recompensa: &e+500 XP &7y &e1 nivel"
+        # console-commands:
+        #   - "give {player} iron_ingot 16"
+    annihilator:
+      name: "&c&lAniquilador"
+      description: "Inflige 100.000 de daño total"
+      type: TOTAL_DAMAGE
+      target: 100000
+      unlock-message: "&c¡Logro legendario: &e{name}&c!"
+      priority: 4
+      rewards:
+        experience: 2000
+        experience-levels: 3
+        messages:
+          - "&6¡Recompensa legendaria: &e+2000 XP &6y &e3 niveles&6!"
+        # console-commands:
+        #   - "give {player} diamond 5"
+        #   - "eco give {player} 500"
+    heavy_hit:
+      name: "&eGolpe pesado"
+      description: "Inflige 20 de daño en un solo golpe"
+      type: SINGLE_HIT
+      target: 20
+      unlock-message: "&a¡Logro desbloqueado: &e{name}&a!"
+      priority: 10
+      rewards:
+        experience: 50
+        messages:
+          - "&7Recompensa: &e+50 XP"
+    crushing_blow:
+      name: "&6Golpe aplastante"
+      description: "Inflige 50 de daño en un solo golpe"
+      type: SINGLE_HIT
+      target: 50
+      unlock-message: "&a¡Logro desbloqueado: &e{name}&a!"
+      priority: 11
+      rewards:
+        experience: 150
+        messages:
+          - "&7Recompensa: &e+150 XP"
+    elite_hunter:
+      name: "&aCazador de Élites"
+      description: "Mata 10 mobs Elite"
+      type: RANK_KILLS
+      rank: ELITE
+      target: 10
+      unlock-message: "&a¡Logro desbloqueado: &e{name}&a!"
+      priority: 20
+      rewards:
+        experience: 200
+        messages:
+          - "&7Recompensa: &e+200 XP"
+    champion_slayer:
+      name: "&bCazador de Champions"
+      description: "Mata 5 Champions"
+      type: RANK_KILLS
+      rank: CHAMPION
+      target: 5
+      unlock-message: "&a¡Logro desbloqueado: &e{name}&a!"
+      priority: 21
+      rewards:
+        experience: 350
+        messages:
+          - "&7Recompensa: &e+350 XP"
+    boss_slayer:
+      name: "&6Matabosses"
+      description: "Mata 3 Bosses"
+      type: RANK_KILLS
+      rank: BOSS
+      target: 3
+      unlock-message: "&6¡Logro desbloqueado: &e{name}&6!"
+      priority: 22
+      rewards:
+        experience: 750
+        experience-levels: 1
+        messages:
+          - "&6Recompensa: &e+750 XP &6y &e1 nivel"
+        # console-commands:
+        #   - "give {player} gold_ingot 8"
+    world_boss_slayer:
+      name: "&c&lCazador de World Boss"
+      description: "Mata 1 World Boss"
+      type: RANK_KILLS
+      rank: WORLD_BOSS
+      target: 1
+      unlock-message: "&c&l¡Logro épico: &e{name}&c!"
+      priority: 23
+      rewards:
+        experience: 1500
+        experience-levels: 2
+        messages:
+          - "&c¡Recompensa épica: &e+1500 XP &cy &e2 niveles&c!"
+        # console-commands:
+        #   - "give {player} diamond 3"
+        #   - "eco give {player} 1000"
+    elite_damage:
+      name: "&aDaño a Élites"
+      description: "Inflige 2.000 de daño a mobs Elite"
+      type: RANK_DAMAGE
+      rank: ELITE
+      target: 2000
+      unlock-message: "&a¡Logro desbloqueado: &e{name}&a!"
+      priority: 30
+      rewards:
+        experience: 150
+        messages:
+          - "&7Recompensa: &e+150 XP"
+    killer_10:
+      name: "&eVerdugo"
+      description: "Mata 25 mobs con nivel"
+      type: TOTAL_KILLS
+      target: 25
+      unlock-message: "&a¡Logro desbloqueado: &e{name}&a!"
+      priority: 40
+      rewards:
+        experience: 100
+        messages:
+          - "&7Recompensa: &e+100 XP"
+    killer_100:
+      name: "&6Exterminador"
+      description: "Mata 100 mobs con nivel"
+      type: TOTAL_KILLS
+      target: 100
+      unlock-message: "&a¡Logro desbloqueado: &e{name}&a!"
+      priority: 41
+      rewards:
+        experience: 500
+        experience-levels: 1
+        messages:
+          - "&7Recompensa: &e+500 XP &7y &e1 nivel"
+
+
+# Messages (supports & color codes)
+messages:
+  prefix: "&8[&6AETHERIUM&8] &r"
+  reload-success: "&aConfiguración recargada correctamente."
+  no-permission: "&cNo tienes permiso para hacer eso."
+  mob-not-found: "&cNo se encontró ningún mob en la mira."
+  level-set: "&aNivel del mob establecido a &e{level}&a."
+  rank-set: "&aRango del mob establecido a &e{rank}&a."
+  info: "&7Nivel: &e{level} &7| Rango: &e{rank} &7| Especie: &e{type}"
+  player-only: "&cEste comando solo puede ser usado por jugadores."
+  invalid-level: "&cEl nivel debe ser un número entre 1 y 1000."
+  invalid-rank: "&cRango inválido. Usa: NORMAL, ELITE, CHAMPION, BOSS, WORLD_BOSS"
