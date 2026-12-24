@@ -10,8 +10,7 @@ folia-supported: false
 commands:
   aml:
     description: Main command for AETHERIUM Mob Levels
-    usage: /aml <reload|info|setlevel|setrank|check>
-    permission: aetherium.moblevels.admin
+    usage: /aml <reload|info|setlevel|setrank|check|logros|stats|top>
     aliases: [aetheriummoblevels, moblevels]
 
 permissions:
@@ -20,4 +19,16 @@ permissions:
     default: op
   aetherium.moblevels.check:
     description: Check level and rank of a mob
+    default: true
+  aetherium.moblevels.top:
+    description: View damage and kills leaderboards
+    default: true
+  aetherium.moblevels.stats:
+    description: View combat statistics
+    default: true
+  aetherium.moblevels.stats.others:
+    description: View other players' combat statistics
+    default: op
+  aetherium.moblevels.achievements:
+    description: View achievement progress
     default: true
