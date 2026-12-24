@@ -46,6 +46,7 @@ public final class AMLCommand implements CommandExecutor, TabCompleter {
         String sub = args[0].toLowerCase(Locale.ROOT);
 
         switch (sub) {
+            case "top" -> handleTop(sender, args);
             case "reload" -> {
                 if (!sender.hasPermission("aetherium.moblevels.admin")) {
                     sender.sendMessage(config.getPrefixedMessage("no-permission"));
@@ -63,6 +64,36 @@ public final class AMLCommand implements CommandExecutor, TabCompleter {
                     + "&e/aml reload &7| &e/aml check &7| &e/aml setlevel <n> &7| &e/aml setrank <rank> &7| &e/aml logros &7| &e/aml stats"));
         }
         return true;
+    }
+
+
+    private void handleTop(CommandSender sender, String[] args) {
+        if (!sender.hasPermission("aetherium.moblevels.top")
+                && !sender.hasPermission("aetherium.moblevels.admin")) {
+            sender.sendMessage(PluginConfig.color("&cNo tienes permiso."));
+            return;
+        }
+        String mode = args.length >= 2 ? args[1].toLowerCase(Locale.ROOT) : "damage";
+        boolean kills = mode.equals("kills") || mode.equals("kill");
+        if (!kills && !mode.equals("damage") && !mode.equals("dmg")) {
+            sender.sendMessage(PluginConfig.color("&cUso: /aml top [damage|kills]"));
+            return;
+        }
+        List<PlayerStats> top = kills
+                ? plugin.getAchievementManager().getTopByTotalKills(10)
+                : plugin.getAchievementManager().getTopByTotalDamage(10);
+        sender.sendMessage(PluginConfig.color("&6&l━━ Top 10 " + (kills ? "Kills" : "Daño") + " ━━"));
+        if (top.isEmpty()) {
+            sender.sendMessage(PluginConfig.color("&7Todavía no hay estadísticas registradas."));
+            return;
+        }
+        int position = 1;
+        for (PlayerStats stats : top) {
+            String name = org.bukkit.Bukkit.getOfflinePlayer(stats.getUuid()).getName();
+            if (name == null) name = stats.getUuid().toString().substring(0, 8);
+            String value = kills ? String.valueOf(stats.getTotalKills()) : formatNumber(stats.getTotalDamage());
+            sender.sendMessage(PluginConfig.color("&e#" + position++ + " &f" + name + " &7— &a" + value));
+        }
     }
 
     private void handleCheck(CommandSender sender, PluginConfig config) {
@@ -234,7 +265,10 @@ public final class AMLCommand implements CommandExecutor, TabCompleter {
     public @Nullable List<String> onTabComplete(@NotNull CommandSender sender, @NotNull Command command,
                                                 @NotNull String alias, @NotNull String[] args) {
         if (args.length == 1) {
-            return filter(Arrays.asList("reload", "check", "info", "setlevel", "setrank", "logros", "stats"), args[0]);
+            return filter(Arrays.asList("reload", "check", "info", "setlevel", "setrank", "logros", "stats", "top"), args[0]);
+        }
+        if (args.length == 2 && args[0].equalsIgnoreCase("top")) {
+            return filter(List.of("damage", "kills"), args[1]);
         }
         if (args.length == 2 && args[0].equalsIgnoreCase("setrank")) {
             return filter(Arrays.stream(MobRank.values()).map(Enum::name).collect(Collectors.toList()), args[1]);

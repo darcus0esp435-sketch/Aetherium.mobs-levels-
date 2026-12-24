@@ -142,6 +142,24 @@ public final class AchievementManager {
         return getStats(player.getUniqueId());
     }
 
+    /** Top players ordered by recorded damage. */
+    @NotNull
+    public List<PlayerStats> getTopByTotalDamage(int limit) {
+        return statsCache.values().stream()
+                .sorted(Comparator.comparingDouble(PlayerStats::getTotalDamage).reversed())
+                .limit(Math.max(1, limit))
+                .toList();
+    }
+
+    /** Top players ordered by recorded kills. */
+    @NotNull
+    public List<PlayerStats> getTopByTotalKills(int limit) {
+        return statsCache.values().stream()
+                .sorted(Comparator.comparingInt(PlayerStats::getTotalKills).reversed())
+                .limit(Math.max(1, limit))
+                .toList();
+    }
+
     /**
      * Record damage dealt by a player to a ranked mob and check achievements.
      */
