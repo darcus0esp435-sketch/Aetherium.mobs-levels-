@@ -358,10 +358,6 @@ mobs:
     enabled: true
     min-level: 20
     max-level: 70
-
-
-# Tagged AETHERIUM-ENTIDADES creatures (scoreboard tag: aetherium_creature:<shortId>)
-# A tagged profile overrides the vanilla species range above without duplicating its level system.
 aetherium-creatures:
   serafin_caido:       { min: 40, max: 90,  preferred-rank: ELITE }
   guardian_firmamento:  { min: 60, max: 110, preferred-rank: CHAMPION }
