@@ -182,8 +182,8 @@ mobs:
     max-level: 90
   BLAZE:
     enabled: true
-    min-level: 20
-    max-level: 85
+    min-level: 30
+    max-level: 90
   GHAST:
     enabled: true
     min-level: 15
@@ -194,8 +194,8 @@ mobs:
     max-level: 40
   MAGMA_CUBE:
     enabled: true
-    min-level: 5
-    max-level: 50
+    min-level: 15
+    max-level: 65
   WITCH:
     enabled: true
     min-level: 15
@@ -214,12 +214,12 @@ mobs:
     max-level: 65
   RAVAGER:
     enabled: true
-    min-level: 40
-    max-level: 100
+    min-level: 50
+    max-level: 130
   PHANTOM:
     enabled: true
-    min-level: 10
-    max-level: 60
+    min-level: 20
+    max-level: 75
   DROWNED:
     enabled: true
     min-level: 1
@@ -265,8 +265,8 @@ mobs:
     max-level: 80
   VEX:
     enabled: true
-    min-level: 10
-    max-level: 50
+    min-level: 25
+    max-level: 80
   WARDEN:
     enabled: true
     min-level: 80
@@ -310,8 +310,8 @@ mobs:
     enabled: false
   IRON_GOLEM:
     enabled: true
-    min-level: 20
-    max-level: 80
+    min-level: 40
+    max-level: 120
   SNOW_GOLEM:
     enabled: false
   WOLF:
@@ -321,7 +321,9 @@ mobs:
   CAT:
     enabled: false
   HORSE:
-    enabled: false
+    enabled: true
+    min-level: 10
+    max-level: 60
   LLAMA:
     enabled: false
   FOX:
@@ -329,22 +331,53 @@ mobs:
   PANDA:
     enabled: false
   BEE:
-    enabled: false
+    enabled: true
+    min-level: 1
+    max-level: 25
   GOAT:
     enabled: false
   AXOLOTL:
     enabled: false
   ALLAY:
-    enabled: false
+    enabled: true
+    min-level: 1
+    max-level: 30
   FROG:
     enabled: false
   TADPOLE:
     enabled: false
   CAMEL:
-    enabled: false
+    enabled: true
+    min-level: 10
+    max-level: 50
   SNIFFER:
     enabled: false
   # Add more EntityTypes as needed following the same pattern
+
+  STRIDER:
+    enabled: true
+    min-level: 20
+    max-level: 70
+
+
+# Tagged AETHERIUM-ENTIDADES creatures (scoreboard tag: aetherium_creature:<shortId>)
+# A tagged profile overrides the vanilla species range above without duplicating its level system.
+aetherium-creatures:
+  serafin_caido:       { min: 40, max: 90,  preferred-rank: ELITE }
+  guardian_firmamento:  { min: 60, max: 110, preferred-rank: CHAMPION }
+  luminaris:            { min: 5,  max: 25,  preferred-rank: NORMAL }
+  nimbo:                { min: 1,  max: 20,  preferred-rank: NORMAL }
+  grifo_astral:         { min: 25, max: 70,  preferred-rank: ELITE }
+  ciervo_estrellas:     { min: 15, max: 50,  preferred-rank: NORMAL }
+  salamandra_abisal:    { min: 35, max: 85,  preferred-rank: ELITE }
+  coloso_obsidiana:     { min: 70, max: 130, preferred-rank: CHAMPION }
+  dracofenix:           { min: 5,  max: 30,  preferred-rank: NORMAL }
+  tortuga_magmatica:    { min: 10, max: 40,  preferred-rank: NORMAL }
+  dracoserpiente:       { min: 30, max: 80,  preferred-rank: ELITE }
+  rinoceronte_magma:    { min: 20, max: 55,  preferred-rank: NORMAL }
+  zafiriel:             { min: 10, max: 40,  preferred-rank: NORMAL }
+  guardian_de_marmol:   { min: 45, max: 100, preferred-rank: ELITE }
+  wyvern_de_ceniza:     { min: 40, max: 95,  preferred-rank: ELITE }
 
 
 # ============================================================
