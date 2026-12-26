@@ -97,15 +97,26 @@ public final class LevelManager {
         }
 
         int level;
-        if (species.hasFixedLevel()) {
+        MobRank rank;
+        var creatureHint = plugin.getCreatureHook().levelHint(entity);
+        if (creatureHint.isPresent()) {
+            var hint = creatureHint.get();
+            level = ThreadLocalRandom.current().nextInt(hint.minLevel(), hint.maxLevel() + 1);
+            rank = MobRank.fromString(hint.preferredRank());
+            if (rank == null) rank = rollRank(species);
+            if (config.isDebug()) {
+                plugin.getLogger().info("Applied AETHERIUM-ENTIDADES profile " + hint.shortId()
+                        + " (" + hint.minLevel() + "-" + hint.maxLevel() + ", " + rank + ")");
+            }
+        } else if (species.hasFixedLevel()) {
             level = species.getFixedLevel();
+            rank = rollRank(species);
         } else {
             int min = species.getMinLevel();
             int max = species.getMaxLevel();
             level = ThreadLocalRandom.current().nextInt(min, max + 1);
+            rank = rollRank(species);
         }
-
-        MobRank rank = rollRank(species);
 
         // Fire event
         MobLevelAssignEvent event = new MobLevelAssignEvent(entity, level, rank);
