@@ -92,13 +92,13 @@ public final class LevelManager {
 
         PluginConfig config = plugin.getPluginConfig();
         SpeciesConfig species = config.getSpeciesConfigOrDefault(entity.getType());
-        if (!species.isEnabled()) {
+        var creatureHint = plugin.getCreatureHook().levelHint(entity);
+        if (!species.isEnabled() && creatureHint.isEmpty()) {
             return false;
         }
 
         int level;
         MobRank rank;
-        var creatureHint = plugin.getCreatureHook().levelHint(entity);
         if (creatureHint.isPresent()) {
             var hint = creatureHint.get();
             level = ThreadLocalRandom.current().nextInt(hint.minLevel(), hint.maxLevel() + 1);
