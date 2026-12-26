@@ -7,6 +7,7 @@ import com.aetherium.moblevels.config.PluginConfig;
 import com.aetherium.moblevels.listeners.CombatListener;
 import com.aetherium.moblevels.listeners.EntityListener;
 import com.aetherium.moblevels.listeners.PlayerListener;
+import com.aetherium.moblevels.integration.AetheriumCreatureHook;
 import com.aetherium.moblevels.managers.BossBarManager;
 import com.aetherium.moblevels.managers.DamageIndicatorManager;
 import com.aetherium.moblevels.managers.LevelManager;
@@ -30,6 +31,7 @@ public final class AetheriumMobLevels extends JavaPlugin {
     private VisualEffectsManager visualEffectsManager;
     private AchievementManager achievementManager;
     private MobLevelAPI api;
+    private AetheriumCreatureHook creatureHook;
 
     @Override
     public void onEnable() {
@@ -40,6 +42,7 @@ public final class AetheriumMobLevels extends JavaPlugin {
         saveDefaultConfig();
         this.pluginConfig = new PluginConfig(this);
         this.pluginConfig.load();
+        this.creatureHook = new AetheriumCreatureHook(getConfig());
 
         this.levelManager = new LevelManager(this);
         this.statManager = new StatManager(this);
@@ -122,5 +125,9 @@ public final class AetheriumMobLevels extends JavaPlugin {
 
     public MobLevelAPI getAPI() {
         return api;
+    }
+
+    public AetheriumCreatureHook getCreatureHook() {
+        return creatureHook;
     }
 }
