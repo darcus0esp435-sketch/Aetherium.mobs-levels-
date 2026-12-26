@@ -1,6 +1,7 @@
 package com.aetherium.moblevels.listeners;
 
 import com.aetherium.moblevels.AetheriumMobLevels;
+import com.aetherium.moblevels.api.events.MobKilledByPlayerEvent;
 import com.aetherium.moblevels.data.MobRank;
 import org.bukkit.entity.LivingEntity;
 import org.bukkit.entity.Player;
@@ -54,9 +55,14 @@ public final class CombatListener implements Listener {
 
         Player killer = entity.getKiller();
         if (killer != null) {
+            Integer level = plugin.getLevelManager().getLevel(entity);
             MobRank rank = plugin.getLevelManager().getRank(entity);
-            if (rank != null) {
+            if (rank != null && level != null) {
                 plugin.getAchievementManager().recordKill(killer, rank);
+                double xpMultiplier = plugin.getAPI().getXpMultiplier(entity);
+                plugin.getServer().getPluginManager().callEvent(
+                        new MobKilledByPlayerEvent(entity, killer, level, rank, xpMultiplier)
+                );
             }
         }
     }
