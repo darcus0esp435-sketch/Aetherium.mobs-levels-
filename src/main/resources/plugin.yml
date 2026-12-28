@@ -1,7 +1,7 @@
 name: AETHERIUM-MOB-LEVELS
 version: ${version}
 main: com.aetherium.moblevels.AetheriumMobLevels
-api-version: '1.21'
+api-version: '26.4.1'
 authors: [darcus0esp435-sketch]
 description: Independent mob level, stats and rank system for AETHERIUM. Designed for integration with AETHERIUM Solo Leveling.
 website: https://github.com/darcus0esp435-sketch/Aetherium.mobs-levels-
