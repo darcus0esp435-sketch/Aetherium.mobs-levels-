@@ -3,7 +3,7 @@
 Sistema independiente de **niveles**, **estadísticas**, **rangos**, **efectos visuales**, **logros** y **recompensas** para mobs de Minecraft.
 
 - **Versión**: 1.1.0
-- **Minecraft**: 1.21.4
+- **Minecraft**: 26.4.1
 - **API**: Paper
 - **Java**: 21
 
@@ -27,7 +27,7 @@ Diseñado para integrarse con **AETHERIUM Solo Leveling**. Este plugin proporcio
 ## Instalación
 
 1. Descarga el artefacto **AETHERIUM-MOB-LEVELS-1.1.0** desde GitHub Actions.
-2. Coloca el archivo AETHERIUM-MOB-LEVELS-1.1.0.jar en la carpeta plugins/ de Paper 1.21.4.
+2. Coloca el archivo AETHERIUM-MOB-LEVELS-1.1.0.jar en la carpeta plugins/ de Paper 26.4.1.
 3. Reinicia el servidor.
 4. Ajusta plugins/AETHERIUM-MOB-LEVELS/config.yml.
 5. Usa /aml reload para recargar la configuración.
@@ -74,7 +74,7 @@ Eventos:
 
 El JAR se genera en build/libs/AETHERIUM-MOB-LEVELS-1.1.0.jar.
 
-Requisitos: JDK 21 y conexión a internet para descargar Paper API.
+Requisitos: JDK 25 y conexión a internet para descargar Paper API.
 
 ## Integración con AETHERIUM Solo Leveling
 
